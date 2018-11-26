@@ -1,4 +1,6 @@
-Listing the variables used in **options struct, `ops`**. Each variable here is assigned using: `ops.<variableName>`
+Documenting the variables used in the **options struct**, `ops`. Each variable here is assigned using: `ops.<variableName>` 
+
+(see `StandardConfig_MOVEME.m`).
 
 # Table of contents
 1. [Nfilt](#Nfilt)
