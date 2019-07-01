@@ -50,6 +50,9 @@ After a set number of batches, `400`, templates are re-evaluated. If the distanc
 34. [epu](#epu)
 35. [ForceMaxRAMforDat](#ForceMaxRAMforDat)
 
+## Nfilt - Starting Number of Clusters <a name="Nfilt"></a>
+Nfilt sets the target number of clusters to find. This mean the output (before any auto-merging) will usually have this many clusters, but if `shuffle_clusters = 1`, you may find the final number of clusters deviates from this value.  
+Typically you want this variable to be 2-4 times the number of recording sites (i.e. channels, `Nchan`) you have. However, the lower the input impedance of your recording sites, the lower you can set this value. A low input impedance indicates that you will still receive large amplitude signals relatively further away from the recording site, hence if all your recording sites were low impedance you might find that they essentially record the same signal - KiloSort will therefore not be able to cluster signals base on a waveform signature that spans multiple channels.
 
 ## spkTh - Threshold for Identifying Spikes to Make Templates <a name="spkTh"></a>
 If `initialize='fromData'`, KiloSort uses this threshold to identify a set of sample waveforms, these are then projected onto the PCs and are clustered using k-means. Each cluster is used to generate a 'template', this becomes the set of initialisation templates that KiloSort subsequently uses.
@@ -66,17 +69,14 @@ Relevant References: [#122](https://github.com/cortex-lab/KiloSort/issues/122), 
 ## lam - Penalty for Amplitudes Different to the Template <a name="lam"></a>
 A large value of `lam` means that if the template needs to be scaled to match the candidate waveform, there is a large penalty associated with that. The penalty is referring to the value of similarity between the waveform and the template, hence a large penalty will cause a reduction in the similarity value. The threshold for similarity is set by [`Th`](#Th)
 
-## Nfilt - Starting Number of Clusters <a name="Nfilt"></a>
-Nfilt sets the initial number of clusters to find. This mean the output (before any auto-merging) will usually have this many clusters, but if `shuffle_clusters = 1`, you may find the output deviates from this value. number  
-Typically you want this variable to be 2-4 times the number of recording sites (i.e. channels, `Nchan`) you have. However, the lower the input impedance of your recording sites, the lower you can set this value. A low input impedance indicates that you will still receive large amplitude signals relatively further away from the recording site, hence if all your recording sites were low impedance you might find that they essentially record the same signal - KiloSort will therefore not be able to cluster signals base on a waveform signature that spans multiple channels.
-
-
 ## nt0 - Waveform Window (Samples) <a name="nt0"></a>
 Sets the number of samples to use for templates and hence the extracted waveform. The peak of the template / extracted waveform is located at sample [nt0min](#nt0min). Should always be an odd number. It also cannot exceed 80, [#30](https://github.com/cortex-lab/KiloSort/issues/30), as there is a hardcoded maximum in the GPU code.
 
 Excellent examples here: [#177](https://github.com/cortex-lab/KiloSort/issues/177), [#171](https://github.com/cortex-lab/KiloSort/issues/171)
 
-## nt0min - Peak Location used for PC's -1 <a name="nt0min"></a>
+## nt0min - Spike Peak Location <a name="nt0min"></a>
+Should be set to equal: (spike peak location used for PC's -1)
+
 Informs the algorithm where in your PC's is the peak location. The -1 is required because MATLAB uses 1-indexing, e.g. waveform centre at 21: 1+20, instead of 0+21.
 
 Key References: [#177](https://github.com/cortex-lab/KiloSort/issues/177), [#169](https://github.com/cortex-lab/KiloSort/issues/169)
